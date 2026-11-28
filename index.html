@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mogra (Magra) Tourism | Gateway to Hooghly's Heritage</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        terracotta: {
+                            50: '#fdf6f3',
+                            100: '#fbeae3',
+                            500: '#d95d39',
+                            600: '#c24927',
+                            700: '#a1381c',
+                            800: '#85301a',
+                            900: '#6e2a19',
+                        },
+                        river: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- Custom Notification Toast (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-600 text-white flex items-center justify-center shadow-md group-hover:bg-terracotta-700 transition">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl text-stone-900 tracking-tight">Explore Mogra</span>
+                        <span class="block text-[11px] font-medium uppercase tracking-widest text-terracotta-600">Hooghly • West Bengal</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#attractions" class="text-sm font-medium text-stone-600 hover:text-terracotta-600 transition">Attractions</a>
+                    <a href="#circuit" class="text-sm font-medium text-stone-600 hover:text-terracotta-600 transition">Heritage Circuit</a>
+                    <a href="#cuisine" class="text-sm font-medium text-stone-600 hover:text-terracotta-600 transition">Local Flavors</a>
+                    <a href="#planner" class="text-sm font-medium text-stone-600 hover:text-terracotta-600 transition">Trip Planner</a>
+                    <button onclick="openItineraryModal()" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 text-white text-sm font-medium hover:bg-stone-800 transition shadow-sm">
+                        <i data-lucide="bookmark" class="w-4 h-4 text-terracotta-400"></i>
+                        <span>My Itinerary</span>
+                        <span id="saved-count" class="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-terracotta-600 text-white">0</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-3 md:hidden">
+                    <button onclick="openItineraryModal()" class="relative p-2.5 rounded-xl bg-stone-100 text-stone-800">
+                        <i data-lucide="bookmark" class="w-5 h-5"></i>
+                        <span id="saved-count-mobile" class="absolute -top-1 -right-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-terracotta-600 text-white">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2.5 rounded-xl text-stone-600 hover:bg-stone-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-4 space-y-2">
+            <a href="#attractions" class="block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-stone-100">Attractions</a>
+            <a href="#circuit" class="block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-stone-100">Heritage Circuit</a>
+            <a href="#cuisine" class="block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-stone-100">Local Flavors</a>
+            <a href="#planner" class="block px-3 py-2.5 rounded-lg text-base font-medium text-stone-700 hover:bg-stone-100">Trip Planner</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden bg-stone-900 text-white">
+        <!-- Decorative Background Pattern / Overlay -->
+        <div class="absolute inset-0">
+            <img src="https://placehold.co/1920x900/292524/57534e?text=Terracotta+Temples+%26+Hooghly+River+Heritage" 
+                 onerror="this.src='https://placehold.co/1920x900/292524/ffffff?text=Mogra+Heritage'"
+                 alt="Mogra Heritage Architecture" 
+                 class="w-full h-full object-cover opacity-35">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/60 to-transparent"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-500/20 border border-terracotta-400/30 text-terracotta-200 text-xs sm:text-sm font-medium mb-6">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-terracotta-400"></i>
+                    <span>Junction of Culture, History & Sacred Rivers • 48 km from Kolkata</span>
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+                    Discover <span class="text-terracotta-400">Mogra</span>: The Untold Heart of Hooghly
+                </h1>
+                <p class="text-base sm:text-lg text-stone-300 leading-relaxed mb-8 max-w-2xl">
+                    Nestled along the historic Grand Trunk Road and the Kunti River, Mogra (Magra) is a treasure trove of centuries-old terracotta shrines, Zamindar mansions, and your gateway to Tribeni Sangam and Bansberia's lotus-spired wonders.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#attractions" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold shadow-lg shadow-terracotta-900/30 transition">
+                        <span>Explore Destinations</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#planner" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold transition">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        <span>Plan a Day Trip</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Stats Bar -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14 pt-8 border-t border-white/15">
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-terracotta-400 text-xs font-semibold uppercase tracking-wider mb-1">Rail Connectivity</div>
+                    <div class="text-lg sm:text-xl font-bold">Mogra Junction</div>
+                    <div class="text-xs text-stone-400 mt-0.5">Howrah–Bardhaman Main Line</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-terracotta-400 text-xs font-semibold uppercase tracking-wider mb-1">Best Season</div>
+                    <div class="text-lg sm:text-xl font-bold">Oct – March</div>
+                    <div class="text-xs text-stone-400 mt-0.5">Pleasant weather & festive melas</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-terracotta-400 text-xs font-semibold uppercase tracking-wider mb-1">Heritage Radius</div>
+                    <div class="text-lg sm:text-xl font-bold">Within 6 km</div>
+                    <div class="text-xs text-stone-400 mt-0.5">Bansberia, Tribeni & Bandel</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-terracotta-400 text-xs font-semibold uppercase tracking-wider mb-1">Ideal Duration</div>
+                    <div class="text-lg sm:text-xl font-bold">1 – 2 Days</div>
+                    <div class="text-xs text-stone-400 mt-0.5">Weekend heritage getaway</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Attractions Section -->
+    <section id="attractions" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="text-terracotta-600 font-semibold text-sm uppercase tracking-wider">Curated Sightseeing</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Places to Visit in & Around Mogra</h2>
+                <p class="text-stone-600 mt-2 max-w-2xl">Filter through ancient shrines, architectural marvels, riverside ghats, and crumbling Zamindar estates.</p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap gap-2" id="category-filters">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-stone-900 text-white transition">All Places</button>
+                <button data-filter="temple" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition">Sacred Temples</button>
+                <button data-filter="heritage" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition">Heritage & Ruins</button>
+                <button data-filter="nature" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition">Rivers & Parks</button>
+            </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative mb-8 max-w-md">
+            <i data-lucide="search" class="w-5 h-5 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="search-input" placeholder="Search temples, rajbaris, or ghats..." 
+                   class="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:border-transparent shadow-sm">
+        </div>
+
+        <!-- Attractions Grid -->
+        <div id="attractions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Cards injected via JS -->
+        </div>
+    </section>
+
+    <!-- Heritage Circuit Timeline -->
+    <section id="circuit" class="py-16 sm:py-24 bg-stone-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-terracotta-400 font-semibold text-sm uppercase tracking-wider">Recommended Trail</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">The Golden Mogra–Tribeni–Bansberia Circuit</h2>
+                <p class="text-stone-400 mt-3 text-sm sm:text-base">Because Mogra sits right between Bansberia and Tribeni, you can easily cover five centuries of Bengal's architectural history in a single loop by Toto (e-rickshaw).</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Stop 1 -->
+                <div class="relative bg-stone-800/80 border border-stone-700 rounded-2xl p-6 hover:border-terracotta-500/50 transition">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-600 text-white font-bold flex items-center justify-center mb-4">01</div>
+                    <span class="text-xs font-medium text-terracotta-400">08:30 AM • Start at Mogra</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">Damra Ghateswari & Bagati Shrines</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">Begin your morning at Mogra's revered local shrines along Kuntighat Road and Boropukur, soaking in serene village mornings.</p>
+                </div>
+
+                <!-- Stop 2 -->
+                <div class="relative bg-stone-800/80 border border-stone-700 rounded-2xl p-6 hover:border-terracotta-500/50 transition">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-600 text-white font-bold flex items-center justify-center mb-4">02</div>
+                    <span class="text-xs font-medium text-terracotta-400">10:30 AM • 3 km South-East</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">Hangseshwari & Ananta Basudeba</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">Marvel at the 13 lotus-bud ratnas of Hangseshwari Temple (1814) and the exquisite 17th-century terracotta panels next door.</p>
+                </div>
+
+                <!-- Stop 3 -->
+                <div class="relative bg-stone-800/80 border border-stone-700 rounded-2xl p-6 hover:border-terracotta-500/50 transition">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-600 text-white font-bold flex items-center justify-center mb-4">03</div>
+                    <span class="text-xs font-medium text-terracotta-400">01:30 PM • Lunch & Heritage</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">Meria Palit Bari & GT Road</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">Relish authentic Bengali thali near Mogra Station before exploring the historic Zamindar courtyard ruins and old brick temples.</p>
+                </div>
+
+                <!-- Stop 4 -->
+                <div class="relative bg-stone-800/80 border border-stone-700 rounded-2xl p-6 hover:border-terracotta-500/50 transition">
+                    <div class="w-10 h-10 rounded-xl bg-terracotta-600 text-white font-bold flex items-center justify-center mb-4">04</div>
+                    <span class="text-xs font-medium text-terracotta-400">04:00 PM • 4 km North-East</span>
+                    <h3 class="text-lg font-bold mt-1 mb-2">Tribeni Sangam & Zafar Khan Ghazi</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">End the day at the sacred confluence of Ganga, Jamuna, and Saraswati rivers, visiting Bengal's oldest surviving Islamic monument (1298 AD).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local Cuisine & Culture -->
+    <section id="cuisine" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5">
+                <span class="text-terracotta-600 font-semibold text-sm uppercase tracking-wider">Taste of Hooghly</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1 mb-4">Culinary Delights & Sweet Traditions</h2>
+                <p class="text-stone-600 leading-relaxed mb-6">
+                    No trip to Hooghly district is complete without indulging in its legendary mishti (sweets) and riverine delicacies. Around Mogra Bazaar and nearby Guptipara/Chinsurah, centuries-old sweetmakers still craft delicacies using traditional wood-fired methods.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                        <div class="p-2.5 rounded-xl bg-amber-100 text-amber-700 shrink-0">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-stone-900">Gupo Sandesh & Makha Sandesh</h4>
+                            <p class="text-sm text-stone-600 mt-0.5">Originating just up the rail line in Guptipara, these soft, melt-in-the-mouth chhena sweets are widely available in Mogra's heritage sweet shops.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                        <div class="p-2.5 rounded-xl bg-terracotta-100 text-terracotta-700 shrink-0">
+                            <i data-lucide="utensils" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-stone-900">Kochuri, Aloor Dum & Pantua</h4>
+                            <p class="text-sm text-stone-600 mt-0.5">Start your morning at Mogra Station Road with piping hot hing-er kochuri, spicy potato curry, and syrup-soaked pantua.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm group">
+                    <img src="https://placehold.co/600x400/d95d39/ffffff?text=Traditional+Bengali+Sandesh" 
+                         onerror="this.src='https://placehold.co/600x400/d95d39/ffffff?text=Hooghly+Sweets'"
+                         alt="Traditional Sandesh" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-5">
+                        <span class="text-xs font-semibold text-terracotta-600 uppercase">Must-Try Sweet</span>
+                        <h3 class="font-bold text-lg text-stone-900 mt-1">Nolen Gurer Sandesh</h3>
+                        <p class="text-sm text-stone-600 mt-1">During winter (Nov–Feb), fresh date palm jaggery transforms local chhena sweets into aromatic masterpieces.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm group">
+                    <img src="https://placehold.co/600x400/0284c7/ffffff?text=Hooghly+River+Fish+Thali" 
+                         onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Bengali+Cuisine'"
+                         alt="Bengali Thali" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-5">
+                        <span class="text-xs font-semibold text-river-600 uppercase">Local Lunch</span>
+                        <h3 class="font-bold text-lg text-stone-900 mt-1">Ganga Ilish & Rui Posto</h3>
+                        <p class="text-sm text-stone-600 mt-1">Fresh river catch cooked in mustard paste or poppy seed gravy at family-run pice hotels near GT Road.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Trip Planner & Reach Guide -->
+    <section id="planner" class="py-16 sm:py-24 bg-terracotta-50/70 border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- How to Reach -->
+                <div>
+                    <span class="text-terracotta-600 font-semibold text-sm uppercase tracking-wider">Travel Logistics</span>
+                    <h2 class="font-serif text-3xl font-bold text-stone-900 mt-1 mb-6">How to Reach Mogra</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+                            <div class="flex items-center justify-between gap-3 mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-river-100 text-river-800 flex items-center justify-center">
+                                        <i data-lucide="train" class="w-5 h-5"></i>
+                                    </div>
+                                    <h3 class="font-bold text-stone-900">By Suburban Train (Fastest)</h3>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-river-50 text-river-800 text-xs font-bold">₹10 – ₹15 / person</span>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Board any <strong>Bardhaman Main Line</strong> or <strong>Katwa Local</strong> from Howrah Station (approx. 1 hr 10 mins) or Sealdah via Naihati–Bandel. Get down at <strong>Mogra (MUG)</strong> railway station.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+                            <div class="flex items-center justify-between gap-3 mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                                        <i data-lucide="car" class="w-5 h-5"></i>
+                                    </div>
+                                    <h3 class="font-bold text-stone-900">By Road (NH-19 / GT Road)</h3>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">₹500 – ₹1,800</span>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Drive ~50 km north from Kolkata via NH-19 (Durgapur Expressway) or Grand Trunk Road (~1.5 hrs). Fuel + Dankuni Toll costs ~₹500–₹700; app cabs/rentals cost ~₹1,400–₹1,800 one-way.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+                            <div class="flex items-center justify-between gap-3 mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+                                        <i data-lucide="bike" class="w-5 h-5"></i>
+                                    </div>
+                                    <h3 class="font-bold text-stone-900">Local Commute (Toto / Auto)</h3>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">₹15 – ₹600</span>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Shared electric rickshaws (<strong>Totos</strong>) outside Mogra Station charge <strong>₹15–₹30 per point</strong>. Reserving a private Toto for the full Mogra–Bansberia–Tribeni circuit costs <strong>₹450–₹650</strong> (up to 4 passengers).
+                            </p>
+                        </div>
+
+                        <!-- Quick Budget Summary Box -->
+                        <div class="bg-stone-900 text-white p-5 rounded-2xl shadow-md">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-400">Estimated Day-Trip Budget</span>
+                                <span class="text-sm font-bold text-emerald-400">₹350 – ₹750 / person</span>
+                            </div>
+                            <p class="text-xs text-stone-300 leading-relaxed">
+                                Includes return suburban train tickets (₹20–₹30), shared Toto sightseeing & entry fees (₹100–₹200), morning kochuri breakfast (₹50), Bengali thali lunch (₹150–₹250), and famous Hooghly sandesh (₹100).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Itinerary Generator -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xl">
+                    <div class="flex items-center gap-2.5 text-terracotta-600 font-semibold text-sm mb-2">
+                        <i data-lucide="wand-2" class="w-4 h-4"></i>
+                        <span>Smart Trip Customizer</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mb-2">Build Your Mogra Day Plan</h3>
+                    <p class="text-sm text-stone-600 mb-6">Select your travel style and duration to generate an instant customized schedule.</p>
+
+                    <form id="trip-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Travel Interest</label>
+                            <select id="interest-select" class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                                <option value="heritage">Terracotta Temples & Zamindar Heritage</option>
+                                <option value="spiritual">Pilgrimage & Sacred Ghats (Tribeni & Kali Shrines)</option>
+                                <option value="relaxed">Relaxed Weekend & Photography Walk</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Duration</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="duration" value="half" class="peer sr-only" checked>
+                                    <div class="p-3 text-center rounded-xl border border-stone-200 peer-checked:border-terracotta-600 peer-checked:bg-terracotta-50 peer-checked:text-terracotta-700 text-sm font-medium transition">
+                                        Half Day (4–5 hrs)
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="duration" value="full" class="peer sr-only">
+                                    <div class="p-3 text-center rounded-xl border border-stone-200 peer-checked:border-terracotta-600 peer-checked:bg-terracotta-50 peer-checked:text-terracotta-700 text-sm font-medium transition">
+                                        Full Day (8–9 hrs)
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Generate Suggested Plan</span>
+                        </button>
+                    </form>
+
+                    <!-- Generated Plan Output -->
+                    <div id="generated-plan" class="mt-6 pt-6 border-t border-stone-200 hidden">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-stone-900 text-sm" id="plan-title">Your Custom Schedule</h4>
+                            <button onclick="copyGeneratedPlan()" class="text-xs font-semibold text-terracotta-600 hover:text-terracotta-700 flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copy Plan</span>
+                            </button>
+                        </div>
+                        <ul id="plan-steps" class="space-y-2.5 text-sm text-stone-600"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-terracotta-600 text-white flex items-center justify-center">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <span class="font-serif font-bold text-lg text-white">Explore Mogra</span>
+            </div>
+            <div class="text-center">
+                <p class="text-xs">
+                    Celebrating the cultural heritage of Mogra (Magra), Bansberia & Tribeni in Hooghly District, West Bengal.
+                </p>
+                <p class="text-xs text-stone-300 font-medium mt-1.5">
+                    Created with <span class="text-terracotta-500">♥</span> by <span class="text-white font-semibold">Kuheli De</span>
+                </p>
+            </div>
+            <div class="flex gap-4 text-xs">
+                <a href="#attractions" class="hover:text-white transition">Attractions</a>
+                <a href="#circuit" class="hover:text-white transition">Circuit</a>
+                <a href="#planner" class="hover:text-white transition">Plan Trip</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Saved Itinerary Modal -->
+    <div id="itinerary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="bookmark-check" class="w-6 h-6 text-terracotta-600"></i>
+                    <h3 class="font-serif text-xl font-bold text-stone-900">My Mogra Bucket List</h3>
+                </div>
+                <button onclick="closeItineraryModal()" class="p-2 rounded-xl text-stone-400 hover:bg-stone-100 hover:text-stone-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="modal-list" class="py-4 overflow-y-auto flex-1 space-y-3">
+                <!-- Saved items injected here -->
+            </div>
+
+            <div class="pt-4 border-t border-stone-200 flex items-center justify-between gap-3">
+                <button onclick="clearSavedPlaces()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-stone-500 hover:bg-stone-100 transition">
+                    Clear All
+                </button>
+                <button onclick="copyBucketList()" class="px-5 py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>Copy List to Share</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Place Details Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-stone-200">
+            <div class="relative h-56 bg-stone-800">
+                <img id="detail-img" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="closeDetailModal()" class="absolute top-4 right-4 p-2.5 rounded-full bg-stone-950/60 text-white hover:bg-stone-950 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="detail-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-terracotta-600 text-white"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="detail-title" class="font-serif text-2xl font-bold text-stone-900 mb-2"></h3>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-4">
+                    <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                    <span id="detail-cost"></span>
+                </div>
+                <p id="detail-desc" class="text-sm text-stone-600 leading-relaxed mb-5"></p>
+                <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200 mb-6">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">Visitor Tip</h4>
+                    <p id="detail-tip" class="text-xs text-stone-600"></p>
+                </div>
+                <div class="flex justify-end gap-3">
+                    <button onclick="closeDetailModal()" class="px-5 py-2.5 rounded-xl border border-stone-200 text-sm font-semibold text-stone-700 hover:bg-stone-100">Close</button>
+                    <button id="detail-save-btn" class="px-5 py-2.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-sm font-semibold transition"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA: Curated Places in and around Mogra, Hooghly ---
+        const attractionsData = [
+            {
+                id: 'hangseshwari',
+                title: 'Hangseshwari Temple',
+                category: 'temple',
+                categoryLabel: 'Sacred Temple',
+                distance: '3.2 km from Mogra Station (Bansberia)',
+                timing: '07:00 AM – 12:30 PM, 04:00 PM – 07:30 PM',
+                cost: 'Free Entry (₹5–₹10 shoe-keeping fee)',
+                shortDesc: 'An extraordinary 19th-century shrine featuring 13 minars shaped like blooming lotus buds, built on Tantric anatomical principles.',
+                fullDesc: 'Commissioned by Raja Nrisingha Deb Roy in 1801 and completed by Rani Sankari in 1814, Hangseshwari Temple is one of Bengal’s most unique architectural treasures. Its five-storied structure represents the human anatomy according to Tantric Satchakrabhed, crowned with 13 lotus-shaped ratnas.',
+                tip: 'Photography is restricted inside the main sanctum, but the outer courtyard offers stunning angles of the lotus spires.',
+                image: 'https://placehold.co/600x400/b45309/ffffff?text=Hangseshwari+Temple+Bansberia'
+            },
+            {
+                id: 'ananta-basudeba',
+                title: 'Ananta Basudeba Temple',
+                category: 'heritage',
+                categoryLabel: 'Terracotta Heritage',
+                distance: '3.3 km from Mogra Station',
+                timing: '07:00 AM – 06:00 PM',
+                cost: 'Free Entry (ASI Protected Monument)',
+                shortDesc: 'Built in 1679, this eka-ratna brick temple is famed for intricate terracotta carvings depicting the Ramayana and Mahabharata.',
+                fullDesc: 'Standing right beside Hangseshwari Temple, the Ananta Basudeba Temple was erected in 1679 by Raja Rameshwar Datta. Every inch of its facade is covered in finely sculpted terracotta plaques illustrating Krishna Leela, epic battles, and 17th-century social life.',
+                tip: 'Visit during late afternoon when the golden sunlight highlights the three-dimensional depth of the terracotta reliefs.',
+                image: 'https://placehold.co/600x400/9a3412/ffffff?text=Ananta+Basudeba+Terracotta'
+            },
+            {
+                id: 'damra-ghateswari',
+                title: 'Damra Ghateswari & Bagati Shrines',
+                category: 'temple',
+                categoryLabel: 'Local Landmark',
+                distance: '1.2 km from Mogra Station',
+                timing: '06:00 AM – 08:00 PM',
+                cost: 'Free Entry (₹15–₹20 Toto from station)',
+                shortDesc: 'Mogra’s own deeply revered community temples nestled along Kuntighat Road and the historic Boropukur pond.',
+                fullDesc: 'At the heart of Mogra Amodghata and Bagati lie centuries-old neighborhood shrines including Damra Ghateswari Temple, Bagati Kali Mandir, and Buno Shib Mandir. These sacred spots reflect the living spiritual fabric and vibrant festival culture of Mogra town.',
+                tip: 'Combine a morning walk around Boropukur pond with visits to these tranquil local shrines.',
+                image: 'https://placehold.co/600x400/c2410c/ffffff?text=Damra+Ghateswari+%26+Boropukur'
+            },
+            {
+                id: 'meria-palit-bari',
+                title: 'Meria Palit Bari & Zamindar Ruins',
+                category: 'heritage',
+                categoryLabel: 'Zamindar Heritage',
+                distance: '2.0 km from Mogra',
+                timing: '09:00 AM – 05:00 PM',
+                cost: 'Free Entry (Private Heritage Estate)',
+                shortDesc: 'Atmospheric remnants of an aristocratic Bengali Zamindar estate featuring arched courtyards and ancestral Durga Dalan.',
+                fullDesc: 'Mogra’s surrounding villages preserve fading echoes of Bengal’s Zamindari era. The historic Palit Bari and nearby ancestral estates showcase grand colonnaded verandahs, weathered lime-mortar arches, and traditional family temples where Durga Puja has been celebrated for generations.',
+                tip: 'Always seek polite permission from local caretakers or family members before entering residential heritage courtyards.',
+                image: 'https://placehold.co/600x400/57534e/ffffff?text=Meria+Palit+Bari+Ruins'
+            },
+            {
+                id: 'tribeni-sangam',
+                title: 'Tribeni Sangam & Zafar Khan Ghazi',
+                category: 'nature',
+                categoryLabel: 'Sacred Confluence',
+                distance: '4.5 km from Mogra',
+                timing: 'Sunrise to Sunset',
+                cost: 'Free Entry (Optional boat ride: ₹50–₹150)',
+                shortDesc: 'The auspicious confluence of three rivers—Ganga, Jamuna, and Saraswati—paired with Bengal’s oldest surviving mosque (1298 AD).',
+                fullDesc: 'Located just east of Mogra, Tribeni is mentioned in ancient Sanskrit texts as Muktabeni. Alongside the serene bathing ghats stands the Tomb and Mosque of Zafar Khan Ghazi (1298 AD), built using carved basalt pillars and displaying a remarkable fusion of early Indo-Islamic and Hindu temple architecture.',
+                tip: 'Take a peaceful sunset boat ride at Tribeni Ghat to watch the river confluence glow at dusk.',
+                image: 'https://placehold.co/600x400/0369a1/ffffff?text=Tribeni+Sangam+Ghats'
+            },
+            {
+                id: 'bandel-church',
+                title: 'Bandel Basilica & Hooghly Imambara',
+                category: 'heritage',
+                categoryLabel: 'Colonial & Nawabi',
+                distance: '6.5 km South of Mogra',
+                timing: '09:00 AM – 05:00 PM',
+                cost: 'Church: Free | Imambara Ticket: ₹20 / person',
+                shortDesc: 'Just one train stop away, explore the 1599 Portuguese Basilica and the grand riverside Hooghly Imambara with its giant clock tower.',
+                fullDesc: 'A quick 10-minute ride south from Mogra takes you to Bandel and Chinsurah. Visit the Basilica of the Holy Rosary (founded 1599) and walk along the Hooghly riverbank to the majestic two-storied Imambara built by Haji Muhammad Mohsin in 1861.',
+                tip: 'Climb the clock tower stairs at Hooghly Imambara for panoramic views of the Jubilee Bridge and the Hooghly River.',
+                image: 'https://placehold.co/600x400/1e3a8a/ffffff?text=Bandel+%26+Hooghly+Imambara'
+            }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let savedPlaces = JSON.parse(localStorage.getItem('mogra_saved_places') || '[]');
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderAttractions();
+            updateSavedCounters();
+            setupEventListeners();
+        });
+
+        // --- RENDER FUNCTIONS ---
+        function renderAttractions() {
+            const grid = document.getElementById('attractions-grid');
+            const filtered = attractionsData.filter(item => {
+                const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
+                const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      item.shortDesc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      item.distance.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-stone-200">
+                        <p class="text-stone-500 font-medium">No attractions matched your search. Try resetting filters.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(place => {
+                const isSaved = savedPlaces.includes(place.id);
+                return `
+                    <article class="bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-52 overflow-hidden bg-stone-200">
+                                <img src="${place.image}" 
+                                     onerror="this.src='https://placehold.co/600x400/78716c/ffffff?text=${encodeURIComponent(place.title)}'"
+                                     alt="${place.title}" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-stone-900/80 backdrop-blur-sm text-white">
+                                    ${place.categoryLabel}
+                                </span>
+                                <button onclick="toggleSavePlace('${place.id}')" 
+                                        aria-label="Bookmark ${place.title}"
+                                        class="absolute top-3 right-3 p-2.5 rounded-full ${isSaved ? 'bg-terracotta-600 text-white' : 'bg-white/90 text-stone-700 hover:bg-white'} shadow-md transition">
+                                    <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between gap-2 text-xs font-medium mb-1.5">
+                                    <span class="text-terracotta-600 inline-flex items-center gap-1">
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                                        <span>${place.distance}</span>
+                                    </span>
+                                </div>
+                                <h3 class="font-serif text-xl font-bold text-stone-900 mb-2 group-hover:text-terracotta-600 transition">${place.title}</h3>
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-semibold mb-2.5">
+                                    <i data-lucide="ticket" class="w-3 h-3"></i>
+                                    <span>${place.cost}</span>
+                                </div>
+                                <p class="text-sm text-stone-600 leading-relaxed line-clamp-3">${place.shortDesc}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-stone-100">
+                            <button onclick="openDetailModal('${place.id}')" class="text-sm font-semibold text-stone-900 hover:text-terracotta-600 inline-flex items-center gap-1.5 transition">
+                                <span>Read History & Tips</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="toggleSavePlace('${place.id}')" class="text-xs font-semibold ${isSaved ? 'text-terracotta-600' : 'text-stone-400 hover:text-stone-700'}">
+                                ${isSaved ? 'Saved ✓' : '+ Add to Plan'}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- EVENT LISTENERS ---
+        function setupEventListeners() {
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Filter Buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-stone-900', 'text-white');
+                        b.classList.add('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+                    });
+                    e.target.classList.remove('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+                    e.target.classList.add('bg-stone-900', 'text-white');
+                    currentFilter = e.target.dataset.filter;
+                    renderAttractions();
+                });
+            });
+
+            // Search Input
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderAttractions();
+            });
+
+            // Trip Generator Form
+            document.getElementById('trip-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                generateCustomTrip();
+            });
+        }
+
+        // --- BOOKMARKING LOGIC ---
+        function toggleSavePlace(id) {
+            const place = attractionsData.find(p => p.id === id);
+            if (!place) return;
+
+            if (savedPlaces.includes(id)) {
+                savedPlaces = savedPlaces.filter(item => item !== id);
+                showToast(`Removed "${place.title}" from your itinerary.`);
+            } else {
+                savedPlaces.push(id);
+                showToast(`Added "${place.title}" to your itinerary!`);
+            }
+
+            localStorage.setItem('mogra_saved_places', JSON.stringify(savedPlaces));
+            updateSavedCounters();
+            renderAttractions();
+        }
+
+        function updateSavedCounters() {
+            document.getElementById('saved-count').textContent = savedPlaces.length;
+            document.getElementById('saved-count-mobile').textContent = savedPlaces.length;
+        }
+
+        // --- MODALS ---
+        function openDetailModal(id) {
+            const place = attractionsData.find(p => p.id === id);
+            if (!place) return;
+
+            document.getElementById('detail-img').src = place.image;
+            document.getElementById('detail-badge').textContent = place.categoryLabel;
+            document.getElementById('detail-distance').textContent = place.distance;
+            document.getElementById('detail-timing').textContent = place.timing;
+            document.getElementById('detail-title').textContent = place.title;
+            document.getElementById('detail-cost').textContent = place.cost;
+            document.getElementById('detail-desc').textContent = place.fullDesc;
+            document.getElementById('detail-tip').textContent = place.tip;
+
+            const saveBtn = document.getElementById('detail-save-btn');
+            const isSaved = savedPlaces.includes(id);
+            saveBtn.textContent = isSaved ? 'Remove from Itinerary' : 'Save to My Itinerary';
+            saveBtn.onclick = () => {
+                toggleSavePlace(id);
+                closeDetailModal();
+            };
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openItineraryModal() {
+            const listEl = document.getElementById('modal-list');
+            if (savedPlaces.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="text-stone-500 text-sm">Your bucket list is empty. Tap the bookmark icon on any attraction to build your custom Mogra trip!</p>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = savedPlaces.map((id, idx) => {
+                    const p = attractionsData.find(item => item.id === id);
+                    if (!p) return '';
+                    return `
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
+                            <div class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-terracotta-600 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                                <div>
+                                    <h4 class="font-bold text-sm text-stone-900">${p.title}</h4>
+                                    <span class="text-xs text-stone-500">${p.distance}</span>
+                                </div>
+                            </div>
+                            <button onclick="removeFromModal('${p.id}')" class="p-1.5 text-stone-400 hover:text-red-600">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+                lucide.createIcons();
+            }
+
+            const modal = document.getElementById('itinerary-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeItineraryModal() {
+            const modal = document.getElementById('itinerary-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function removeFromModal(id) {
+            toggleSavePlace(id);
+            openItineraryModal();
+        }
+
+        function clearSavedPlaces() {
+            savedPlaces = [];
+            localStorage.setItem('mogra_saved_places', '[]');
+            updateSavedCounters();
+            renderAttractions();
+            openItineraryModal();
+            showToast('Cleared your saved list.');
+        }
+
+        // --- SMART TRIP GENERATOR ---
+        function generateCustomTrip() {
+            const interest = document.getElementById('interest-select').value;
+            const duration = document.querySelector('input[name="duration"]:checked').value;
+            const container = document.getElementById('generated-plan');
+            const stepsEl = document.getElementById('plan-steps');
+            const titleEl = document.getElementById('plan-title');
+
+            const plans = {
+                heritage: {
+                    half: [
+                        '08:30 AM: Arrive at Mogra Station & grab hot Kochuri on Station Road.',
+                        '09:30 AM: Explore Meria Palit Bari’s ancestral Zamindar ruins.',
+                        '10:45 AM: Hire a Toto to Bansberia to marvel at Ananta Basudeba Temple’s terracotta carvings.',
+                        '12:00 PM: Visit Hangseshwari Temple before heading back.'
+                    ],
+                    full: [
+                        '08:30 AM: Arrive at Mogra Junction & breakfast at Mogra Bazaar.',
+                        '09:30 AM: Walk through Meria Palit Bari & historic Boropukur shrines.',
+                        '11:00 AM: Detailed terracotta & architectural tour of Ananta Basudeba & Hangseshwari Temples.',
+                        '01:30 PM: Traditional Bengali fish thali lunch near Bansberia/Bandel.',
+                        '03:00 PM: Visit Bandel Basilica (1599) and Hooghly Imambara clock tower.',
+                        '05:30 PM: Pick up Gupo Sandesh before boarding your return train.'
+                    ]
+                },
+                spiritual: {
+                    half: [
+                        '07:30 AM: Morning darshan at Mogra’s Damra Ghateswari & Bagati Kali Mandir.',
+                        '09:00 AM: Head to Hangseshwari Temple in Bansberia for morning rituals.',
+                        '11:00 AM: Conclude with a holy dip & prayers at Tribeni Sangam Ghat.'
+                    ],
+                    full: [
+                        '07:30 AM: Morning prayers at Damra Ghateswari & Buno Shib Mandir in Mogra.',
+                        '09:30 AM: Darshan at Hangseshwari Temple (Bansberia).',
+                        '12:30 PM: Vegetarian prasad/lunch and sweet tasting.',
+                        '03:00 PM: Visit Zafar Khan Ghazi Dargah & Mosque at Tribeni.',
+                        '05:00 PM: Evening Ganga Aarti & sunset reflection at Tribeni Sangam.'
+                    ]
+                },
+                relaxed: {
+                    half: [
+                        '09:00 AM: Leisurely train ride to Mogra & tea by Boropukur pond.',
+                        '10:15 AM: Photography walk around Hangseshwari Temple’s lotus towers.',
+                        '12:00 PM: Sweet-tasting trail for Makha Sandesh & Pantua.'
+                    ],
+                    full: [
+                        '09:00 AM: Arrive in Mogra; enjoy slow village lanes and Kunti River views.',
+                        '10:30 AM: Architecture photography at Bansberia’s twin temple complex.',
+                        '01:00 PM: Relaxed Bengali lunch & afternoon rest.',
+                        '03:30 PM: Golden-hour boat ride at Tribeni Sangam (confluence of 3 rivers).',
+                        '06:00 PM: Evening tea and local snacks before returning from Mogra Station.'
+                    ]
+                }
+            };
+
+            const selectedSteps = plans[interest][duration];
+            titleEl.textContent = `${duration === 'half' ? 'Half-Day' : 'Full-Day'} Mogra Itinerary`;
+            stepsEl.innerHTML = selectedSteps.map(step => `
+                <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta-600 mt-2 shrink-0"></span>
+                    <span>${step}</span>
+                </li>
+            `).join('');
+
+            container.classList.remove('hidden');
+            showToast('Custom Mogra trip plan generated!');
+        }
+
+        // --- CLIPBOARD HELPERS (Using execCommand for iFrame safety) ---
+        function copyToClipboardFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy text.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyGeneratedPlan() {
+            const title = document.getElementById('plan-title').textContent;
+            const steps = Array.from(document.querySelectorAll('#plan-steps li')).map(li => '• ' + li.textContent.trim()).join('\n');
+            copyToClipboardFallback(`${title}\n\n${steps}\n\nPlanned via Explore Mogra Guide`);
+        }
+
+        function copyBucketList() {
+            if (savedPlaces.length === 0) {
+                showToast('Add some places to your list first!');
+                return;
+            }
+            const items = savedPlaces.map((id, idx) => {
+                const p = attractionsData.find(item => item.id === id);
+                return p ? `${idx + 1}. ${p.title} (${p.distance})` : '';
+            }).join('\n');
+            copyToClipboardFallback(`My Mogra Tourism Bucket List:\n\n${items}`);
+        }
+
+        // --- CUSTOM TOAST NOTIFICATION ---
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-stone-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-stone-700 flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-terracotta-400 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
